@@ -33,6 +33,7 @@ section[hidden]{display:none}
 .card{background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:18px}
 .stack>.card{margin-bottom:14px}
 .card h3{margin:2px 0 4px;font-size:1.05rem}
+.pimg{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;margin-bottom:10px;background:#eef3f1;display:block}
 .mut{color:var(--mut);font-size:.88rem}
 .price{font-size:1.4rem;font-weight:800;margin:10px 0}
 .btn{border:0;background:var(--ink);color:#fff;padding:10px 18px;border-radius:999px;font:inherit;font-weight:700;font-size:.92rem;cursor:pointer}
@@ -128,10 +129,11 @@ function tab(n){
   run(()=>({tienda:loadTienda,carrito:drawCart,pedidos:loadPedidos,inv:loadInv})[n]());
 }
 
+const imgUrl=sku=>'img/'+encodeURIComponent(sku)+'.svg';
 async function loadTienda(){
   if(!S.prod.length)S.prod=list(await api('/productos'));
   $('#prods').innerHTML=S.prod.map(p=>{const sku=pick(p,['sku']);
-    return `<div class="card"><span class="mut">${sku}</span><h3>${pick(p,['nombre','name'],sku)}</h3><div class="mut">${pick(p,['descripcion'],'')}</div><div class="price">${money(num(pick(p,['precio','precio_unitario','price'])))}</div><button class="btn" onclick="add('${sku}')">Agregar al carrito</button></div>`}).join('')
+    return `<div class="card"><img class="pimg" src="${imgUrl(sku)}" alt="${pick(p,['nombre','name'],sku)}" loading="lazy" onerror="this.onerror=null;this.src='img/default.svg'"><span class="mut">${sku}</span><h3>${pick(p,['nombre','name'],sku)}</h3><div class="mut">${pick(p,['descripcion'],'')}</div><div class="price">${money(num(pick(p,['precio','precio_unitario','price'])))}</div><button class="btn" onclick="add('${sku}')">Agregar al carrito</button></div>`}).join('')
     ||'<p class="mut">No hay productos. Carga los datos semilla en la base.</p>';
 }
 function add(sku){
